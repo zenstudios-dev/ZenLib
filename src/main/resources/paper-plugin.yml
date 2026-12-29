@@ -6,3 +6,9 @@ folia-supported: true
 description: Foundational shared infrastructure plugin for the Zen Studios Minecraft plugin ecosystem
 authors:
   - Zen Studios
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true

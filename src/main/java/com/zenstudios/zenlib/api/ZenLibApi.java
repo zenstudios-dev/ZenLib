@@ -1,8 +1,11 @@
 package com.zenstudios.zenlib.api;
 
 import com.zenstudios.zenlib.api.config.ConfigService;
+import com.zenstudios.zenlib.api.cooldown.CooldownService;
+import com.zenstudios.zenlib.api.economy.EconomyService;
 import com.zenstudios.zenlib.api.lifecycle.PluginLifecycle;
 import com.zenstudios.zenlib.api.message.MessageService;
+import com.zenstudios.zenlib.api.teleport.TeleportService;
 import org.bukkit.plugin.Plugin;
 
 /**
@@ -36,6 +39,18 @@ public interface ZenLibApi {
   /** Reusable localization, MiniMessage formatting, and safe placeholder messaging service. */
   @ExperimentalApi
   MessageService messages();
+
+  /** Reusable thread-safe cooldown tracker factory. */
+  @ExperimentalApi
+  CooldownService cooldowns();
+
+  /** Optional runtime-detected economy provider abstraction (e.g., Vault). */
+  @ExperimentalApi
+  EconomyService economy();
+
+  /** Shared asynchronous teleportation, destination safety, and sound playback service. */
+  @ExperimentalApi
+  TeleportService teleports();
 
   /**
    * Creates or returns the managed {@link PluginLifecycle} scope bound to {@code owner}.

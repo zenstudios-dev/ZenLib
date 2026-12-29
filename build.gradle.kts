@@ -14,12 +14,15 @@ val buildJava = providers.gradleProperty("buildJava").getOrElse("21").toInt()
 repositories {
   mavenCentral()
   maven("https://repo.papermc.io/repository/maven-public/")
+  maven("https://jitpack.io")
 }
 
 dependencies {
   compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
+  compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
 
   testImplementation("io.papermc.paper:paper-api:$paperApiVersion")
+  testImplementation("com.github.MilkBowl:VaultAPI:1.7.1")
   testImplementation(platform("org.junit:junit-bom:5.14.5"))
   testImplementation("org.junit.jupiter:junit-jupiter")
   testImplementation("org.mockito:mockito-core:5.25.0")

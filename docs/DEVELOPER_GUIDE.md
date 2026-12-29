@@ -221,3 +221,52 @@ If `initialize(...)` throws partway through startup, every resource and service 
   - During `0.x.y`, `ZenVersion.isCompatibleWith` requires matching `major` (`0`) **and** `minor` (`x`) versions because `0.x` minor releases may refine APIs before `1.0.0`.
   - Types and methods annotated with `@ExperimentalApi` (`ConfigService`, `MessageService`, `PluginLifecycle`, and their subpackages) are validated in Phase 1 but remain open to ergonomic refinement until `1.0.0`.
   - Starting with `1.0.0`, breaking changes to non-experimental public APIs will only occur in major versions (`2.0.0`, etc.), with deprecation periods where practical.
+
+---
+
+## Shared Cooldowns, Economy, and Teleportation Services
+
+ZenLib provides lightweight, thread-safe shared infrastructure for cooldown tracking, economy providers, and Folia-safe teleportation:
+
+### Cooldowns (`com.zenstudios.zenlib.api.cooldown`)
+
+```java
+CooldownTracker<UUID> cooldowns = zenLib.cooldowns().createTracker();
+if (!cooldowns.isOnCooldown(player.getUniqueId())) {
+  cooldowns.start(player.getUniqueId(), Duration.ofSeconds(30));
+}
+long secondsLeft = cooldowns.remainingSeconds(player.getUniqueId());
+```
+
+`CooldownTracker` is backed by a `ConcurrentHashMap` and safe to query or mutate from any region, entity, or async thread.
+
+### Economy (`com.zenstudios.zenlib.api.economy`)
+
+```java
+Optional<EconomyProvider> economy = zenLib.economy().provider();
+if (economy.isEmpty()) {
+  // Fail-closed: refuse paid action rather than granting it for free
+}
+EconomyResult res = economy.get().withdraw(player, 25.0);
+if (!res.isSuccess()) {
+  // Handle insufficient funds or provider failure explicitly
+}
+```
+
+Vault is discovered reflectively via an isolated adapter (`VaultEconomyAdapter`) so plugins without Vault installed never encounter `NoClassDefFoundError`. Custom providers may be registered via `zenLib.economy().registerProvider(provider)`.
+
+### Teleportation (`com.zenstudios.zenlib.api.teleport`)
+
+```java
+// Validate a destination on its owning region thread
+boolean safe = zenLib.teleports().isSafeStandingSpot(destination, unsafeMaterials, true);
+
+// Execute Folia-safe asynchronous teleportation
+zenLib.teleports().teleportAsync(player, destination).whenComplete((ok, err) -> {
+  // Handle completion on the player's entity thread
+});
+
+// Play a legacy Bukkit enum name or namespaced Adventure sound key safely
+zenLib.teleports().playSound(player, "ENTITY_ENDERMAN_TELEPORT", 1.0f, 1.0f);
+```
+

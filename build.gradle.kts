@@ -6,7 +6,7 @@ plugins {
 
 group = "com.zenstudios"
 
-version = "0.1.0-SNAPSHOT" // x-release-please-version
+version = "0.2.0-alpha.0" // x-release-please-version
 
 val paperApiVersion = providers.gradleProperty("paperApiVersion").getOrElse("1.21-R0.1-SNAPSHOT")
 val buildJava = providers.gradleProperty("buildJava").getOrElse("21").toInt()

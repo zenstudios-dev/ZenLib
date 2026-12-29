@@ -1,0 +1,8 @@
+name: ZenLib
+version: "${version}"
+main: com.zenstudios.zenlib.ZenLibPlugin
+api-version: "1.21"
+folia-supported: true
+description: Foundational shared infrastructure plugin for the Zen Studios Minecraft plugin ecosystem
+authors:
+  - Zen Studios

@@ -1,0 +1,14 @@
+name: ZenLibIncompatibleProbe
+version: "0.1.0-SNAPSHOT"
+main: com.zenstudios.zenlib.verify.IncompatibleProbePlugin
+api-version: "1.21"
+folia-supported: true
+description: Disposable incompatible-version probe for ZenLib runtime verification
+authors:
+  - Zen Studios
+dependencies:
+  server:
+    ZenLib:
+      load: BEFORE
+      required: true
+      join-classpath: true

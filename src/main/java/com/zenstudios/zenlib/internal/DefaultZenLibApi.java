@@ -6,8 +6,11 @@ import com.zenstudios.zenlib.api.ZenLibApi;
 import com.zenstudios.zenlib.api.ZenScheduler;
 import com.zenstudios.zenlib.api.ZenVersion;
 import com.zenstudios.zenlib.api.config.ConfigService;
+import com.zenstudios.zenlib.api.cooldown.CooldownService;
+import com.zenstudios.zenlib.api.economy.EconomyService;
 import com.zenstudios.zenlib.api.lifecycle.PluginLifecycle;
 import com.zenstudios.zenlib.api.message.MessageService;
+import com.zenstudios.zenlib.api.teleport.TeleportService;
 import java.util.Objects;
 import org.bukkit.plugin.Plugin;
 
@@ -20,6 +23,9 @@ public final class DefaultZenLibApi implements ZenLibApi {
   private final ServiceRegistry services;
   private final ConfigService configs;
   private final MessageService messages;
+  private final CooldownService cooldowns;
+  private final EconomyService economy;
+  private final TeleportService teleports;
   private final LifecycleCoordinator lifecycles;
 
   public DefaultZenLibApi(
@@ -29,6 +35,9 @@ public final class DefaultZenLibApi implements ZenLibApi {
       ServiceRegistry services,
       ConfigService configs,
       MessageService messages,
+      CooldownService cooldowns,
+      EconomyService economy,
+      TeleportService teleports,
       LifecycleCoordinator lifecycles) {
     this.apiVersion = Objects.requireNonNull(apiVersion, "apiVersion");
     this.platform = Objects.requireNonNull(platform, "platform");
@@ -36,6 +45,9 @@ public final class DefaultZenLibApi implements ZenLibApi {
     this.services = Objects.requireNonNull(services, "services");
     this.configs = Objects.requireNonNull(configs, "configs");
     this.messages = Objects.requireNonNull(messages, "messages");
+    this.cooldowns = Objects.requireNonNull(cooldowns, "cooldowns");
+    this.economy = Objects.requireNonNull(economy, "economy");
+    this.teleports = Objects.requireNonNull(teleports, "teleports");
     this.lifecycles = Objects.requireNonNull(lifecycles, "lifecycles");
   }
 
@@ -67,6 +79,21 @@ public final class DefaultZenLibApi implements ZenLibApi {
   @Override
   public MessageService messages() {
     return messages;
+  }
+
+  @Override
+  public CooldownService cooldowns() {
+    return cooldowns;
+  }
+
+  @Override
+  public EconomyService economy() {
+    return economy;
+  }
+
+  @Override
+  public TeleportService teleports() {
+    return teleports;
   }
 
   @Override

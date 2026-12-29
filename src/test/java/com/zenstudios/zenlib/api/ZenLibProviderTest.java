@@ -6,6 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
+import com.zenstudios.zenlib.api.economy.EconomyService;
+import com.zenstudios.zenlib.api.teleport.TeleportService;
+import com.zenstudios.zenlib.internal.DefaultCooldownService;
 import com.zenstudios.zenlib.internal.DefaultServiceRegistry;
 import com.zenstudios.zenlib.internal.DefaultZenLibApi;
 import com.zenstudios.zenlib.internal.LifecycleCoordinator;
@@ -49,6 +52,9 @@ final class ZenLibProviderTest {
             registry,
             new YamlConfigService(),
             new YamlMessageService(),
+            new DefaultCooldownService(),
+            mock(EconomyService.class),
+            mock(TeleportService.class),
             new LifecycleCoordinator(registry, scheduler, Logger.getAnonymousLogger()));
     registration = ZenLibProvider.register(api);
 

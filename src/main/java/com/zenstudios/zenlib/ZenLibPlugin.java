@@ -7,11 +7,17 @@ import com.zenstudios.zenlib.api.ZenLibProvider;
 import com.zenstudios.zenlib.api.ZenScheduler;
 import com.zenstudios.zenlib.api.ZenVersion;
 import com.zenstudios.zenlib.api.config.ConfigService;
+import com.zenstudios.zenlib.api.cooldown.CooldownService;
+import com.zenstudios.zenlib.api.economy.EconomyService;
 import com.zenstudios.zenlib.api.message.MessageService;
+import com.zenstudios.zenlib.api.teleport.TeleportService;
+import com.zenstudios.zenlib.internal.DefaultCooldownService;
+import com.zenstudios.zenlib.internal.DefaultEconomyService;
 import com.zenstudios.zenlib.internal.DefaultServiceRegistry;
 import com.zenstudios.zenlib.internal.DefaultZenLibApi;
 import com.zenstudios.zenlib.internal.LifecycleCoordinator;
 import com.zenstudios.zenlib.internal.PaperPlatformDetector;
+import com.zenstudios.zenlib.internal.PaperTeleportService;
 import com.zenstudios.zenlib.internal.PaperZenScheduler;
 import com.zenstudios.zenlib.internal.YamlConfigService;
 import com.zenstudios.zenlib.internal.YamlMessageService;
@@ -39,6 +45,9 @@ public final class ZenLibPlugin extends JavaPlugin implements Listener {
     scheduler = new PaperZenScheduler(getServer(), schedulerCaps);
     ConfigService configService = new YamlConfigService();
     MessageService messageService = new YamlMessageService();
+    CooldownService cooldownService = new DefaultCooldownService();
+    EconomyService economyService = new DefaultEconomyService(getServer(), getLogger());
+    TeleportService teleportService = new PaperTeleportService();
     lifecycleCoordinator = new LifecycleCoordinator(serviceRegistry, scheduler, getLogger());
 
     serviceRegistry.register(this, PlatformInfo.class, platform);
@@ -46,6 +55,9 @@ public final class ZenLibPlugin extends JavaPlugin implements Listener {
     serviceRegistry.register(this, ZenScheduler.class, scheduler);
     serviceRegistry.register(this, ConfigService.class, configService);
     serviceRegistry.register(this, MessageService.class, messageService);
+    serviceRegistry.register(this, CooldownService.class, cooldownService);
+    serviceRegistry.register(this, EconomyService.class, economyService);
+    serviceRegistry.register(this, TeleportService.class, teleportService);
 
     DefaultZenLibApi api =
         new DefaultZenLibApi(
@@ -55,6 +67,9 @@ public final class ZenLibPlugin extends JavaPlugin implements Listener {
             serviceRegistry,
             configService,
             messageService,
+            cooldownService,
+            economyService,
+            teleportService,
             lifecycleCoordinator);
 
     providerRegistration = ZenLibProvider.register(api);
